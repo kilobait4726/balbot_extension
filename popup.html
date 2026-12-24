@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { width: 260px; margin: 12px; font: 13px system-ui; }
+    button { width: 100%; padding: 7px; margin: 3px 0; cursor: pointer; }
+    label { display: flex; justify-content: space-between; align-items: center; margin: 6px 0; gap: 8px; }
+    input[type=number] { width: 70px; }
+    #stop { background: #c62828; color: #fff; border: 0; border-radius: 4px; }
+    #status { font-weight: 600; min-height: 2.6em; }
+    hr { border: 0; border-top: 1px solid #ccc; }
+  </style>
+</head>
+<body>
+  <div id="status">Idle</div>
+  <button id="record">Start Recording</button>
+  <button id="stopRecord">Stop Recording</button>
+  <button id="export">Save / Export JSON</button>
+  <hr>
+  <label>Delay min (ms) <input type="number" id="minDelay" value="400" min="100" max="60000"></label>
+  <label>Delay max (ms) <input type="number" id="maxDelay" value="800" min="100" max="60000"></label>
+  <label>Repeat count (N) <input type="number" id="loops" value="3" min="1" max="500"></label>
+  <label>Reload start page after each run <input type="checkbox" id="reload"></label>
+  <label>Allow unverified coordinate clicks <input type="checkbox" id="unverified"></label>
+  <button id="once">Replay Once</button>
+  <button id="many">Replay N Times</button>
+  <button id="stop">Stop Replay</button>
+  <script src="popup.js"></script>
+</body>
+</html>

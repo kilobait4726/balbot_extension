@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Local Click Recorder",
+  "version": "1.0.0",
+  "description": "Record and replay sequential clicks. Everything stays on this computer.",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html", "default_title": "Click Recorder" },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*", "file:///*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
